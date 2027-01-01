@@ -1,0 +1,1 @@
+# kimurayataipei-osakekeep
