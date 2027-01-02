@@ -15,6 +15,7 @@
   <title>木村屋 — 昭和居酒屋寄酒帳</title>
   <style>
     :root {
+      --header-h: 72px;
       --washi: #f4ecda;
       --washi-deep: #e8dcc2;
       --washi-card: #fbf7ee;
@@ -48,7 +49,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      overflow-x: hidden;
+      overflow-x: clip;
       max-width: 100%;
       background-color: var(--washi);
       background-image:
@@ -69,8 +70,12 @@
       background: linear-gradient(180deg, var(--noren) 0%, #172330 100%);
       color: #f8f1e3;
       border-bottom: 4px solid var(--wood);
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      padding-top: env(safe-area-inset-top, 0px);
       z-index: 40;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
     }
@@ -231,7 +236,7 @@
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 16px 16px 64px;
+      padding: calc(var(--header-h, 72px) + 16px) 16px 64px;
     }
 
     /* Tabs */
@@ -1341,6 +1346,9 @@
     }
 
     @media (max-width: 600px) {
+      :root {
+        --header-h: 60px;
+      }
       .noren-logo {
         width: 64px !important;
         height: 40px !important;
@@ -5859,6 +5867,19 @@
       bindEvents();
       renderAll();
       startRealtimeSync();
+      function syncHeaderHeight() {
+        const hdr = document.querySelector('.noren-header');
+        if (hdr) {
+          document.documentElement.style.setProperty('--header-h', Math.ceil(hdr.getBoundingClientRect().height) + 'px');
+        }
+      }
+      syncHeaderHeight();
+      window.addEventListener('resize', syncHeaderHeight, { passive: true });
+      window.addEventListener('orientationchange', () => setTimeout(syncHeaderHeight, 120), { passive: true });
+      if (typeof ResizeObserver !== 'undefined') {
+        const hdrEl = document.querySelector('.noren-header');
+        if (hdrEl) new ResizeObserver(syncHeaderHeight).observe(hdrEl);
+      }
     })();
   </script>
 </body>
