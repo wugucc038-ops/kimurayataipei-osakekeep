@@ -1424,7 +1424,7 @@
 
     .book-export-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
     }
 
@@ -1529,19 +1529,20 @@
       color: #fffaf2;
     }
 
-    .book-action-btn.share {
-      background: #9e7328;
-      color: #fffaf2;
-    }
-
     .book-action-btn.csv {
       background: var(--moss);
       color: #fff;
     }
 
-    @media (max-width: 920px) {
+    @media (max-width: 680px) {
       .book-export-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+      .book-action-btn.pdf {
+        grid-column: 1 / -1;
+        padding: 13px 12px;
+        font-size: 0.94rem;
       }
     }
 
@@ -2416,7 +2417,6 @@
         </div>
         <div class="book-export-grid">
           <button type="button" class="book-action-btn pdf" id="btnDownloadBookPdf">📕 PDF 檔 (A4)</button>
-          <button type="button" class="book-action-btn share" id="btnShareBookPdf">📤 分享 PDF</button>
           <button type="button" class="book-action-btn word" id="btnDownloadBookWord">📄 Word 檔 (.docx)</button>
           <button type="button" class="book-action-btn csv" id="btnDownloadBookCsv">📊 試算表 (.csv)</button>
         </div>
@@ -2539,8 +2539,7 @@
 
       <div class="info-box" id="syncStatusInfo"></div>
       <div style="display:flex; gap:8px; margin-bottom:13px; flex-wrap:wrap;">
-        <button type="button" class="btn-sm warn" id="btnToggleSimOffline">模擬斷線測試</button>
-        <button type="button" class="btn-sm moss" id="btnFlushQueue">立即同步待傳佇列</button>
+        <button type="button" class="btn-sm moss" id="btnFlushQueue" style="width:100%;">立即同步待傳佇列</button>
       </div>
 
       <div class="fb-card">
@@ -2554,11 +2553,7 @@
         </div>
         <div class="fb-code-row">
           <input type="text" id="inputSyncCode" class="fb-code-input" placeholder="例：kimuraya-8f3k2" autocomplete="off" />
-          <button type="button" class="fb-btn-gen" id="btnGenSyncCode">產生</button>
           <button type="button" class="fb-btn-copy" id="btnCopySyncRoomCode">複製</button>
-        </div>
-        <div class="fb-help" id="fbHelpText">
-          若要在不同裝置同步，只要把這組代碼輸入另一台裝置的「我的專屬同步代碼」欄位即可；與他人的資料完全隔離。
         </div>
 
         <details class="fb-details" id="fbConfigDetails">
@@ -2603,14 +2598,8 @@
         </div>
       </div>
 
-      <div class="info-box" style="background:#f5f0e2; margin-top:12px;" id="syncArchNote"></div>
-
-      <div class="modal-footer" style="justify-content:space-between;">
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn-sm" id="btnLoadDemo" style="flex:none;">載入示範資料</button>
-          <button type="button" class="btn-sm" id="btnResetDemo" style="flex:none; color:var(--vermilion);">清空為空白酒本</button>
-        </div>
-        <button type="button" class="btn-sm primary" data-close="syncModal" id="btnSyncClose" style="flex:none; padding:9px 18px;">關閉</button>
+      <div class="modal-footer" style="justify-content:flex-end;">
+        <button type="button" class="btn-sm primary" data-close="syncModal" id="btnSyncClose" style="flex:none; padding:9px 22px;">關閉</button>
       </div>
     </div>
   </div>
@@ -2678,16 +2667,16 @@
           lblBookEmpty: '含空號速查頁',
           lblBookShelfOnly: '僅印貨架上',
           lblBookBlankRows: '留手寫補填欄',
-          bookPanelTitle: '📖 木村屋寄酒本輸出與分享（A4 主視覺風格）',
-          bookPanelDesc: '輸出成 Word 或 PDF 都會套用和紙奶油底、深藍門簾標題、金色邊框與等寬統一格線；分享到其他平台時預設以 PDF 檔為主。',
+          bookPanelTitle: '📖 木村屋寄酒本輸出（A4 主視覺風格）',
+          bookPanelDesc: '輸出成 PDF 或 Word 都會套用和紙奶油底、深藍門簾標題、金色邊框與等寬統一格線；試算表適合用 Excel 或 Google 試算表整理。',
           btnDownloadBookPdf: '📕 PDF 檔 (A4)',
-          btnShareBookPdf: '📤 分享 PDF',
+          btnShareBookPdf: '💬 傳送至 LINE',
           btnDownloadBookWord: '📄 Word 檔 (.docx)',
           btnDownloadBookCsv: '📊 試算表 (.csv)',
           bookGenerating: '產生中…',
           toastPdfDownloaded: '已下載主視覺風格 A4 PDF 寄酒本',
-          toastPdfShared: '已開啟分享選單（PDF）',
-          toastPdfShareFallback: '目前瀏覽器不支援直接分享檔案，已為您下載 PDF 檔，可從「檔案 / 下載」轉傳',
+          toastPdfShared: '已開啟分享選單，請點選 LINE 傳送 PDF',
+          toastPdfShareFallback: '已為您開啟 LINE 文字摘要分享並同步下載 PDF，也可從「檔案 / 下載」補傳附件',
           toastWordDownloaded: '已下載主視覺風格 Word 檔 (.docx)，可直接用 Word / Pages / Google 文件開啟',
           toastCsvBookDownloaded: '已下載寄酒本試算表 (.csv)，可直接用 Excel / Numbers / Google 試算表開啟',
           bookCoverSub: '寄 酒 帳 ・ ボトルキープ',
@@ -2924,16 +2913,16 @@
           lblBookEmpty: '空き番号一覧',
           lblBookShelfOnly: '店頭棚のみ印刷',
           lblBookBlankRows: '手書き記入欄を残す',
-          bookPanelTitle: '📖 木村屋 ボトルキープ帳 出力・共有（A4デザイン版）',
-          bookPanelDesc: 'Word・PDFともに和紙クリーム背景、紺の暖簾見出し、金枠、均一グリッドで出力されます。他アプリへの共有はPDF形式です。',
+          bookPanelTitle: '📖 木村屋 ボトルキープ帳 出力（A4デザイン版）',
+          bookPanelDesc: 'PDF・Wordともに和紙クリーム背景、紺の暖簾見出し、金枠、均一グリッドで出力されます。CSVはExcel等での管理に便利です。',
           btnDownloadBookPdf: '📕 PDF 保存 (A4)',
-          btnShareBookPdf: '📤 PDF を共有',
+          btnShareBookPdf: '💬 LINE に送信',
           btnDownloadBookWord: '📄 Word (.docx)',
           btnDownloadBookCsv: '📊 CSV 保存',
           bookGenerating: '作成中…',
           toastPdfDownloaded: 'デザイン付き A4 PDF を保存しました',
-          toastPdfShared: 'PDF 共有メニューを開きました',
-          toastPdfShareFallback: 'このブラウザは直接共有に非対応のため PDF を保存しました。ファイルから共有できます',
+          toastPdfShared: '共有メニューを開きました。LINE を選んで PDF を送信してください',
+          toastPdfShareFallback: 'LINE のテキスト共有を開き、PDF も保存しました',
           toastWordDownloaded: 'デザイン付き A4 Word ファイル (.docx) を保存しました',
           toastCsvBookDownloaded: '寄酒帳の表計算ファイル (.csv) を保存しました',
           bookCoverSub: 'ボ ト ル キ ー プ 帳',
@@ -3481,8 +3470,27 @@
 
         try {
           const savedRoom = localStorage.getItem(SYNC_ROOM_KEY);
-          if (savedRoom) state.syncCode = savedRoom.trim();
-        } catch (e) {}
+          if (savedRoom && savedRoom.trim()) {
+            state.syncCode = savedRoom.trim();
+          } else {
+            const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+            let rand = '';
+            for (let i = 0; i < 6; i++) {
+              rand += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            state.syncCode = 'kimuraya-' + rand;
+            localStorage.setItem(SYNC_ROOM_KEY, state.syncCode);
+          }
+        } catch (e) {
+          if (!state.syncCode) {
+            const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+            let rand = '';
+            for (let i = 0; i < 6; i++) {
+              rand += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            state.syncCode = 'kimuraya-' + rand;
+          }
+        }
         try {
           const savedCloud = localStorage.getItem(CLOUD_KEY);
           if (savedCloud) {
@@ -3527,10 +3535,13 @@
         if (broadcast && isEffectivelyOffline()) {
           state.pendingQueue.push({ ts: state.lastSyncAt, note: actionNote || 'update' });
           saveQueue();
-        } else if (broadcast && bc) {
-          try {
-            bc.postMessage({ type: 'sync', room: getCleanSyncCode(state.syncCode), bottles: state.bottles, ts: state.lastSyncAt });
-          } catch (e) {}
+        } else if (broadcast) {
+          if (bc) {
+            try {
+              bc.postMessage({ type: 'sync', room: getCleanSyncCode(state.syncCode), bottles: state.bottles, ts: state.lastSyncAt });
+            } catch (e) {}
+          }
+          scheduleAutoPush();
         }
       }
 
@@ -3595,23 +3606,114 @@
         }
       }
 
+      const CLIENT_ID = 'c_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      let fbEventSource = null;
+      let fbActiveEndpoint = '';
+      let fbAutoPushTimer = null;
+      let fbLastRemoteTs = '';
+      let fbLastPushedTs = '';
+
+      function applyRemoteSnapshot(data, notify = true) {
+        if (!data || typeof data !== 'object') return false;
+        if (!Array.isArray(data.bottles)) return false;
+        if (data.clientId && data.clientId === CLIENT_ID) return false;
+        if (data.updatedAt && (data.updatedAt === fbLastRemoteTs || data.updatedAt === fbLastPushedTs)) return false;
+        fbLastRemoteTs = data.updatedAt || '';
+
+        const prevJson = JSON.stringify(state.bottles);
+        const nextJson = JSON.stringify(data.bottles);
+        let changed = prevJson !== nextJson;
+        state.bottles = data.bottles;
+        if (Array.isArray(data.liquorPresets) && data.liquorPresets.length) {
+          if (JSON.stringify(state.liquorPresets) !== JSON.stringify(data.liquorPresets)) {
+            state.liquorPresets = data.liquorPresets;
+            saveLiquorPresets();
+            changed = true;
+          }
+        }
+        if (changed) {
+          saveToStorage(false);
+          renderAll();
+          updateFirebaseCardUI(t().fbMsgPulled(state.bottles.length));
+          if (notify) {
+            showToast(state.lang === 'ja' ? 'クラウドから自動更新しました' : '已即時同步最新資料');
+          }
+        }
+        return changed;
+      }
+
+      function stopRealtimeSync() {
+        if (fbEventSource) {
+          try { fbEventSource.close(); } catch (e) {}
+          fbEventSource = null;
+        }
+        fbActiveEndpoint = '';
+      }
+
+      function startRealtimeSync() {
+        const endpoint = getFirebaseEndpoint();
+        if (!endpoint || isEffectivelyOffline() || typeof EventSource === 'undefined') {
+          stopRealtimeSync();
+          return;
+        }
+        if (fbEventSource && fbActiveEndpoint === endpoint) return;
+        stopRealtimeSync();
+        fbActiveEndpoint = endpoint;
+        let isInitialEvent = true;
+        try {
+          const es = new EventSource(endpoint);
+          fbEventSource = es;
+          es.addEventListener('put', (evt) => {
+            try {
+              const payload = JSON.parse(evt.data);
+              if (!payload) return;
+              if (payload.path === '/' && payload.data && Array.isArray(payload.data.bottles)) {
+                applyRemoteSnapshot(payload.data, !isInitialEvent);
+              } else if (payload.path && payload.path !== '/') {
+                pullFromFirebase(false);
+              }
+            } catch (e) {}
+            isInitialEvent = false;
+          });
+          es.addEventListener('patch', () => {
+            pullFromFirebase(false);
+          });
+          es.onerror = () => {};
+        } catch (e) {
+          fbEventSource = null;
+          fbActiveEndpoint = '';
+        }
+      }
+
+      function scheduleAutoPush() {
+        if (!getFirebaseEndpoint() || isEffectivelyOffline()) return;
+        if (fbAutoPushTimer) clearTimeout(fbAutoPushTimer);
+        fbAutoPushTimer = setTimeout(() => {
+          fbAutoPushTimer = null;
+          pushToFirebase(false);
+        }, 300);
+      }
+
       async function pushToFirebase(showFeedback = true) {
         const endpoint = getFirebaseEndpoint();
         if (!endpoint) {
-          updateFirebaseCardUI(t().fbMsgNoCfg);
+          if (showFeedback) updateFirebaseCardUI(t().fbMsgNoCfg);
           return false;
         }
         if (isEffectivelyOffline()) {
-          updateFirebaseCardUI(t().fbMsgOfflinePush);
+          if (showFeedback) updateFirebaseCardUI(t().fbMsgOfflinePush);
           return false;
         }
+        const nowTs = new Date().toISOString();
+        fbLastPushedTs = nowTs;
         try {
           const res = await fetch(endpoint, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               shop: '木村屋',
-              updatedAt: new Date().toISOString(),
+              clientId: CLIENT_ID,
+              updatedAt: nowTs,
               bottles: state.bottles,
               liquorPresets: state.liquorPresets
             })
@@ -3621,7 +3723,7 @@
           saveQueue();
           updateNetworkBadge();
           updateFirebaseCardUI(t().fbMsgPushed);
-          if (showFeedback) showToast('已同步至 Firebase 雲端');
+          if (showFeedback) showToast(state.lang === 'ja' ? 'クラウドに同期しました' : '已同步至 Firebase 雲端');
           return true;
         } catch (err) {
           updateFirebaseCardUI(t().fbMsgPushErr);
@@ -3676,6 +3778,7 @@
             bc.postMessage({ type: 'sync', bottles: state.bottles, ts: new Date().toISOString() });
           } catch (e) {}
         }
+        pushToFirebase(false);
         updateNetworkBadge();
         if (showFeedback) showToast(t().toastQueueFlushed(count));
         return count;
@@ -3737,7 +3840,6 @@
         document.getElementById('bookPanelTitle').textContent = tr.bookPanelTitle;
         document.getElementById('bookPanelDesc').textContent = tr.bookPanelDesc;
         document.getElementById('btnDownloadBookPdf').textContent = tr.btnDownloadBookPdf;
-        document.getElementById('btnShareBookPdf').textContent = tr.btnShareBookPdf;
         document.getElementById('btnDownloadBookWord').textContent = tr.btnDownloadBookWord;
         document.getElementById('btnDownloadBookCsv').textContent = tr.btnDownloadBookCsv;
         document.getElementById('searchInput').placeholder = tr.searchPlaceholder;
@@ -3789,16 +3891,12 @@
         document.getElementById('btnRackGoManage').textContent = tr.goManage;
         document.getElementById('btnExportJson').textContent = tr.btnExportJson;
         document.getElementById('btnImportTrigger').textContent = tr.btnImportTrigger;
-        document.getElementById('syncArchNote').innerHTML = tr.syncArchNote;
-        document.getElementById('btnResetDemo').textContent = tr.btnResetDemo;
-        document.getElementById('btnLoadDemo').textContent = tr.btnLoadDemo;
+
         document.getElementById('btnSyncClose').textContent = tr.btnClose;
         document.getElementById('fbCardTitle').textContent = tr.fbCardTitle;
         document.getElementById('fbCodeLabel').textContent = tr.fbCodeLabel;
         document.getElementById('inputSyncCode').placeholder = tr.fbCodePlaceholder;
-        document.getElementById('btnGenSyncCode').textContent = tr.btnGenSyncCode;
         document.getElementById('btnCopySyncRoomCode').textContent = tr.btnCopySyncRoomCode;
-        document.getElementById('fbHelpText').textContent = tr.fbHelpText;
         document.getElementById('fbGithubHint').innerHTML = tr.fbGithubHint;
         document.getElementById('btnClearFbCfg').textContent = tr.btnClearFbCfg;
         document.getElementById('btnFbSaveConnect').textContent = tr.btnFbSaveConnect;
@@ -4256,8 +4354,8 @@
             <div><strong>${tr.detailStored}</strong>${escapeHtml(b.storedAt || b.lastUsed)}</div>
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:4px 0;">
               <strong>${tr.detailLastUsed}</strong>
-              <input type="date" id="detailLastUsedInput" class="form-input" value="${escapeHtml(b.lastUsed)}" style="width:auto; padding:4px 8px; font-size:0.86rem;" />
-              <button type="button" class="btn-sm" id="btnDetailSaveDate" style="flex:none; padding:5px 10px; font-size:0.8rem;">${tr.btnSaveDate}</button>
+              <input type="date" id="detailLastUsedInput" class="form-input" value="${escapeHtml(b.lastUsed)}" style="width:auto; max-width:155px; height:32px; min-height:0; line-height:30px; padding:0 8px; font-size:0.85rem; vertical-align:middle;" />
+              <button type="button" class="btn-sm" id="btnDetailSaveDate" style="flex:none; height:32px; padding:0 11px; font-size:0.8rem; display:inline-flex; align-items:center;">${tr.btnSaveDate}</button>
               <span style="font-size:0.8rem; color:var(--ink-muted);">（${state.lang === 'ja' ? st.days + '日前' : st.days + ' 天前'}）</span>
             </div>
             <div><strong>${tr.detailNote}</strong>${escapeHtml(b.note || tr.none)}</div>
@@ -4313,7 +4411,6 @@
           <div><strong>${tr.syncCountLabel}</strong>${tr.syncCountVal(state.bottles.length, getEmptyNumbers().length)}</div>
           <div><strong>${tr.syncTimeLabel}</strong>${escapeHtml(syncTime)}</div>
         `;
-        document.getElementById('btnToggleSimOffline').textContent = state.simOffline ? tr.btnSimOfflineOff : tr.btnSimOfflineOn;
         document.getElementById('btnFlushQueue').textContent = tr.btnFlushQueue;
         document.getElementById('inputSyncCode').value = state.syncCode || '';
         document.getElementById('inputFirebaseConfig').value = state.firebaseCfg
@@ -5229,40 +5326,6 @@
           }, 30);
         }
 
-        async function shareStyledPdfBook() {
-          const tr = t();
-          const btn = document.getElementById('btnShareBookPdf');
-          if (btn) { btn.disabled = true; btn.textContent = tr.bookGenerating; }
-          try {
-            const blob = buildStyledPdfBlob();
-            const filename = `kimuraya-bottle-book-A4-${todayISO()}.pdf`;
-            const file = new File([blob], filename, { type: 'application/pdf' });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-              await navigator.share({
-                files: [file],
-                title: state.lang === 'ja' ? '木村屋 ボトルキープ帳' : '木村屋 寄酒本',
-                text: state.lang === 'ja' ? '木村屋 A4 ボトルキープ帳（PDF）' : '木村屋 A4 寄酒本（PDF）'
-              });
-              showToast(tr.toastPdfShared);
-            } else {
-              const url = URL.createObjectURL(blob);
-              const a = document.createElement('a');
-              a.href = url;
-              a.download = filename;
-              document.body.appendChild(a);
-              a.click();
-              a.remove();
-              setTimeout(() => URL.revokeObjectURL(url), 1000);
-              showToast(tr.toastPdfShareFallback);
-            }
-          } catch (err) {
-            if (err && err.name !== 'AbortError') {
-              showToast(tr.toastPdfShareFallback);
-            }
-          } finally {
-            if (btn) { btn.disabled = false; btn.textContent = tr.btnShareBookPdf; }
-          }
-        }
 
         function downloadCsvBook() {
           const tr = t();
@@ -5309,47 +5372,19 @@
         }
 
         document.getElementById('btnDownloadBookPdf').addEventListener('click', downloadStyledPdfBook);
-        document.getElementById('btnShareBookPdf').addEventListener('click', shareStyledPdfBook);
         document.getElementById('btnDownloadBookWord').addEventListener('click', downloadWordA4Book);
         document.getElementById('btnDownloadBookCsv').addEventListener('click', downloadCsvBook);
-
-        // Simulated offline test & manual queue flush
-        document.getElementById('btnToggleSimOffline').addEventListener('click', () => {
-          const tr = t();
-          state.simOffline = !state.simOffline;
-          if (state.simOffline) {
-            updateNetworkBadge();
-            openSyncModal();
-            showToast(tr.toastSimOfflineOn);
-          } else {
-            const flushed = flushOfflineQueue(false);
-            updateNetworkBadge();
-            openSyncModal();
-            showToast(tr.toastSimOfflineOff(flushed));
-          }
-        });
 
         document.getElementById('btnFlushQueue').addEventListener('click', () => {
           flushOfflineQueue(true);
           openSyncModal();
         });
 
-        document.getElementById('btnGenSyncCode').addEventListener('click', () => {
-          const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
-          let rand = '';
-          for (let i = 0; i < 6; i++) rand += chars[Math.floor(Math.random() * chars.length)];
-          const code = 'kimuraya-' + rand;
-          document.getElementById('inputSyncCode').value = code;
-          state.syncCode = code;
-          try { localStorage.setItem(SYNC_ROOM_KEY, code); } catch (e) {}
-          showToast('已產生隨機同步代碼：' + code);
-        });
-
         document.getElementById('btnCopySyncRoomCode').addEventListener('click', () => {
           const inp = document.getElementById('inputSyncCode');
           const code = inp.value.trim();
           if (!code) {
-            showToast('請先輸入或產生同步代碼');
+            showToast('請先輸入同步代碼');
             return;
           }
           inp.select();
@@ -5396,7 +5431,15 @@
               return;
             }
           }
-          pushToFirebase(true);
+          stopRealtimeSync();
+          if (state.bottles.length === 0) {
+            pullFromFirebase(true).then((got) => {
+              if (!got) pushToFirebase(false);
+              startRealtimeSync();
+            });
+          } else {
+            pushToFirebase(true).then(() => startRealtimeSync());
+          }
         });
 
         document.getElementById('btnFbPush').addEventListener('click', () => {
@@ -5787,27 +5830,21 @@
           e.target.value = '';
         });
 
-        document.getElementById('btnResetDemo').addEventListener('click', () => {
-          state.bottles = [];
-          saveToStorage(true, 'clear-blank');
-          renderAll();
-          closeModal('syncModal');
-          showToast(t().toastClearedBlank);
-        });
-
-        document.getElementById('btnLoadDemo').addEventListener('click', () => {
-          state.bottles = buildSeedData();
-          saveToStorage(true, 'load-demo');
-          renderAll();
-          closeModal('syncModal');
-          showToast(t().toastLoadedDemo);
-        });
-
         // Online/offline live status
         window.addEventListener('online', () => {
-          if (!state.simOffline) flushOfflineQueue(false);
+          if (!state.simOffline) {
+            flushOfflineQueue(false);
+            pushToFirebase(false);
+            startRealtimeSync();
+          }
           updateNetworkBadge();
           showToast(t().toastOnline);
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && !isEffectivelyOffline()) {
+            startRealtimeSync();
+            pullFromFirebase(false);
+          }
         });
         window.addEventListener('offline', () => {
           updateNetworkBadge();
@@ -5821,6 +5858,7 @@
       populateFormSelects();
       bindEvents();
       renderAll();
+      startRealtimeSync();
     })();
   </script>
 </body>
