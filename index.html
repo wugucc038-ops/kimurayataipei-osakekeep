@@ -2621,8 +2621,17 @@
   <script>
     (() => {
       const STORAGE_KEY = 'kimuraya_bottles_v3_clean';
-      // ★ 上傳 GitHub 後，可直接在這裡貼上您的 Firebase Config（留空則維持離線模式，也可在畫面「進階」設定）
-      const DEFAULT_FIREBASE_CONFIG = null;
+      // ★ 已內建木村屋專屬 Firebase Config（含新加坡區域 databaseURL）
+      const DEFAULT_FIREBASE_CONFIG = {
+        apiKey: "AIzaSyD5gNXFLsYS6L5Qbpo4e2I1u7s0lciJQXw",
+        authDomain: "kimurayataipei-9eb08.firebaseapp.com",
+        databaseURL: "https://kimurayataipei-9eb08-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "kimurayataipei-9eb08",
+        storageBucket: "kimurayataipei-9eb08.firebasestorage.app",
+        messagingSenderId: "879725036657",
+        appId: "1:879725036657:web:30577e85468a2fd9bfc7d0",
+        measurementId: "G-GWKPZ773BT"
+      };
       /*
       const DEFAULT_FIREBASE_CONFIG = {
         apiKey: "YOUR_API_KEY",
